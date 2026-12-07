@@ -150,7 +150,7 @@
         });
 
         // Redirect to thank-you page
-        window.location.href = "/thank-you.html";
+        window.location.href = form.dataset.thankYouUrl || "/thank-you.html";
 
       } catch (error) {
         console.error("Form submission error:", error);
