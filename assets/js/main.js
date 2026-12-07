@@ -150,7 +150,8 @@
         });
 
         // Redirect to thank-you page
-        window.location.href = form.dataset.thankYouUrl || "/thank-you.html";
+        const sourceUrl = window.location.origin + window.location.pathname + window.location.search;
+        window.location.href = "/thank-you.html?from=" + encodeURIComponent(sourceUrl);
 
       } catch (error) {
         console.error("Form submission error:", error);
