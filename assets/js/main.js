@@ -22,6 +22,7 @@
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       toggle.textContent = open ? "✕" : "☰";
     });
   }
@@ -32,6 +33,7 @@
         nav.classList.remove("open");
 
         toggle?.setAttribute("aria-expanded", "false");
+        toggle?.setAttribute("aria-label", "Open menu");
 
         if (toggle) {
           toggle.textContent = "☰";
@@ -122,6 +124,8 @@
         'button[type="submit"]'
       );
 
+      const originalButtonHtml = button ? button.innerHTML : "";
+
       if (button) {
         button.disabled = true;
         button.textContent = "Sending...";
@@ -163,8 +167,7 @@
 
         if (button) {
           button.disabled = false;
-          button.innerHTML =
-            'Request My Demo <span>→</span>';
+          button.innerHTML = originalButtonHtml;
         }
       }
     });
