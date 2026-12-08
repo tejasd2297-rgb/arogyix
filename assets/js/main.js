@@ -58,6 +58,8 @@
     }
   });
 
+  const getPageKey = () => { const path = window.location.pathname; if (path.includes("pharmacy-management-software")) return "pharmacy"; if (path.includes("hospital-management-system")) return "hospital"; if (path.includes("clinic-software")) return "clinic"; return "home"; };
+
   // WhatsApp buttons
   document.querySelectorAll(".js-whatsapp").forEach(link => {
     if (cfg.whatsappNumber) {
@@ -65,7 +67,7 @@
         "https://wa.me/" +
         cfg.whatsappNumber +
         "?text=" +
-        encodeURIComponent(cfg.whatsappMessage || "");
+        encodeURIComponent(((cfg.whatsappMessages || {})[getPageKey()]) || "Hello Arogyix team, I would like to know about your administrative software.");
     } else {
       link.href = "#demo";
     }
